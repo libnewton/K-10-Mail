@@ -78,6 +78,10 @@ class DefaultDisplayVisualSettingsPreferenceManager(
             DisplayVisualSettingKey.DrawerExpandAllFolder.value,
             DISPLAY_SETTINGS_DEFAULT_DRAWER_EXPAND_ALL_FOLDER,
         ),
+        isLegacyAccountMenuEnabled = storage.getBoolean(
+            DisplayVisualSettingKey.LegacyAccountMenuEnabled.value,
+            DISPLAY_SETTINGS_DEFAULT_LEGACY_ACCOUNT_MENU_ENABLED,
+        ),
         isMessageViewArchiveActionVisible = storage.getBoolean(
             DisplayVisualSettingKey.MessageViewArchiveActionVisible.value,
             DISPLAY_SETTINGS_DEFAULT_MESSAGE_VIEW_ARCHIVE_ACTION_VISIBLE,
@@ -115,6 +119,10 @@ class DefaultDisplayVisualSettingsPreferenceManager(
                 storageEditor.putBoolean(
                     DisplayVisualSettingKey.DrawerExpandAllFolder.value,
                     config.drawerExpandAllFolder,
+                )
+                storageEditor.putBoolean(
+                    DisplayVisualSettingKey.LegacyAccountMenuEnabled.value,
+                    config.isLegacyAccountMenuEnabled,
                 )
                 messageListPreferences.save(config.messageListSettings)
                 storageEditor.putBoolean(

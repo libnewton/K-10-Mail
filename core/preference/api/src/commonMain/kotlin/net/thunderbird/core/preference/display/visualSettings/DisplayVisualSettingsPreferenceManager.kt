@@ -9,6 +9,7 @@ enum class DisplayVisualSettingKey(val value: String) {
     AutoFitWidth("autofitWidth"),
     MessageViewBodyContentType("messageViewBodyContentType"),
     DrawerExpandAllFolder("drawerExpandAllFolder"),
+    LegacyAccountMenuEnabled("legacy_account_menu"),
     MessageViewArchiveActionVisible("messageViewArchiveActionVisible"),
     MessageViewDeleteActionVisible("messageViewDeleteActionVisible"),
     MessageViewMoveActionVisible("messageViewMoveActionVisible"),
