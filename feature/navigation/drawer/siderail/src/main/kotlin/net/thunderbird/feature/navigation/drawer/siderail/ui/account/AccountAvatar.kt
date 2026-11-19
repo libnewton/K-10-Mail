@@ -14,11 +14,11 @@ import net.thunderbird.components.ui.bolt.theme.BoltTheme
 import net.thunderbird.components.ui.bolt.theme.ColorRoles
 import net.thunderbird.components.ui.bolt.theme.toColorRoles
 import net.thunderbird.feature.account.avatar.Avatar
-import net.thunderbird.feature.account.avatar.ui.Avatar as AvatarView
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayAccount
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.MailDisplayAccount
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.UnifiedDisplayAccount
 import net.thunderbird.feature.navigation.drawer.siderail.ui.common.labelForCount
+import net.thunderbird.feature.account.avatar.ui.Avatar as AvatarView
 
 @Composable
 internal fun AccountAvatar(
@@ -42,6 +42,7 @@ internal fun AccountAvatar(
                 account.avatar
             }
         }
+
         is UnifiedDisplayAccount -> Avatar.Icon(name = "group")
     }
 

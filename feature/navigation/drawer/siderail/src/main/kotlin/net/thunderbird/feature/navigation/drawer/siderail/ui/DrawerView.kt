@@ -21,14 +21,18 @@ internal fun DrawerView(
     val (state, dispatch) = viewModel.observe { effect ->
         when (effect) {
             is DrawerContract.Effect.OpenAccount -> openAccount(effect.accountId)
+
             is DrawerContract.Effect.OpenFolder -> openFolder(
                 effect.accountId,
                 effect.folderId,
             )
 
             DrawerContract.Effect.OpenUnifiedFolder -> openUnifiedFolder()
+
             is DrawerContract.Effect.OpenManageFolders -> openManageFolders()
+
             is DrawerContract.Effect.OpenSettings -> openSettings()
+
             DrawerContract.Effect.CloseDrawer -> closeDrawer()
         }
     }
