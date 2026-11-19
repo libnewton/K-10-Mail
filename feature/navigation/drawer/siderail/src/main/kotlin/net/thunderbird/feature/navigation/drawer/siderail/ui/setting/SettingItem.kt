@@ -9,9 +9,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import app.k9mail.core.ui.compose.designsystem.atom.Surface
-import net.thunderbird.core.ui.compose.theme2.MainTheme
-import net.thunderbird.core.ui.compose.designsystem.atom.icon.Icon
+import net.thunderbird.components.ui.bolt.atom.Surface
+import net.thunderbird.components.ui.bolt.atom.icon.Icon
+import net.thunderbird.components.ui.bolt.theme.BoltTheme
 
 @Composable
 internal fun SettingItem(
@@ -21,11 +21,11 @@ internal fun SettingItem(
     modifier: Modifier = Modifier,
 ) {
     Box(
-        modifier = modifier.width(MainTheme.sizes.large),
+        modifier = modifier.width(BoltTheme.sizes.large),
         contentAlignment = Alignment.Center,
     ) {
         Surface(
-            color = MainTheme.colors.surfaceContainer,
+            color = BoltTheme.colors.surfaceContainer,
             shape = CircleShape,
         ) {
             Icon(
@@ -33,7 +33,7 @@ internal fun SettingItem(
                 contentDescription = label,
                 modifier = Modifier
                     .clickable(onClick = onClick)
-                    .padding(MainTheme.spacings.oneHalf),
+                    .padding(BoltTheme.spacings.oneHalf),
             )
         }
     }

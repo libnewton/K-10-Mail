@@ -2,8 +2,8 @@ package net.thunderbird.feature.navigation.drawer.siderail.ui.folder
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import app.k9mail.core.ui.compose.designsystem.PreviewWithTheme
 import kotlinx.collections.immutable.persistentListOf
+import net.thunderbird.components.ui.bolt.PreviewWithTheme
 import net.thunderbird.feature.navigation.drawer.siderail.ui.FakeData.DISPLAY_FOLDER
 import net.thunderbird.feature.navigation.drawer.siderail.ui.FakeData.UNIFIED_FOLDER
 

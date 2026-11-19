@@ -6,8 +6,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.tooling.preview.Preview
-import app.k9mail.core.ui.compose.designsystem.PreviewWithThemes
-import net.thunderbird.core.ui.compose.theme2.MainTheme
+import net.thunderbird.components.ui.bolt.PreviewWithThemes
+import net.thunderbird.components.ui.bolt.theme.BoltTheme
 
 @Composable
 @Preview(showBackground = true)
@@ -15,7 +15,7 @@ internal fun AccountIndicatorPreview() {
     PreviewWithThemes {
         AccountIndicator(
             accountColor = 0,
-            modifier = Modifier.height(MainTheme.spacings.double),
+            modifier = Modifier.height(BoltTheme.spacings.double),
         )
     }
 }
@@ -26,7 +26,7 @@ internal fun AccountIndicatorPreviewWithYellowAccountColor() {
     PreviewWithThemes {
         AccountIndicator(
             accountColor = Color.Yellow.toArgb(),
-            modifier = Modifier.height(MainTheme.spacings.double),
+            modifier = Modifier.height(BoltTheme.spacings.double),
         )
     }
 }
@@ -37,7 +37,7 @@ internal fun AccountIndicatorPreviewWithGrayAccountColor() {
     PreviewWithThemes {
         AccountIndicator(
             accountColor = Color.Gray.toArgb(),
-            modifier = Modifier.height(MainTheme.spacings.double),
+            modifier = Modifier.height(BoltTheme.spacings.double),
         )
     }
 }

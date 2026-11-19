@@ -6,9 +6,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import app.k9mail.core.ui.compose.designsystem.organism.drawer.NavigationDrawerItemBadge
-import net.thunderbird.core.ui.compose.theme2.MainTheme
-import net.thunderbird.core.ui.compose.designsystem.atom.icon.Icons
+import net.thunderbird.components.ui.bolt.atom.icon.Icons
+import net.thunderbird.components.ui.bolt.organism.drawer.NavigationDrawerItemBadge
+import net.thunderbird.components.ui.bolt.theme.BoltTheme
 import net.thunderbird.feature.navigation.drawer.siderail.ui.common.labelForCount
 
 @Composable
@@ -60,7 +60,7 @@ private fun FolderCountAndStarredBadge(
         Row(
             modifier = modifier,
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(MainTheme.spacings.default),
+            horizontalArrangement = Arrangement.spacedBy(BoltTheme.spacings.default),
         ) {
             val resources = LocalContext.current.resources
 

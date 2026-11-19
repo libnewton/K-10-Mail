@@ -24,10 +24,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
-import app.k9mail.core.ui.compose.designsystem.atom.Surface
-import app.k9mail.core.ui.compose.designsystem.atom.text.TextBodyLarge
-import app.k9mail.core.ui.compose.designsystem.atom.text.TextBodyMedium
-import net.thunderbird.core.ui.compose.theme2.MainTheme
+import net.thunderbird.components.ui.bolt.atom.Surface
+import net.thunderbird.components.ui.bolt.atom.text.TextBodyLarge
+import net.thunderbird.components.ui.bolt.atom.text.TextBodyMedium
+import net.thunderbird.components.ui.bolt.theme.BoltTheme
 import net.thunderbird.feature.navigation.drawer.siderail.R
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayAccount
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.MailDisplayAccount
@@ -42,13 +42,13 @@ internal fun AccountView(
     modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth()
             .height(intrinsicSize = IntrinsicSize.Max),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         AnimatedVisibility(visible = showAvatar) {
             Surface(
-                color = MainTheme.colors.surfaceContainer,
+                color = BoltTheme.colors.surfaceContainer,
                 modifier = Modifier.fillMaxHeight(),
             ) {
                 val horizontalInsetPadding = getDisplayCutOutHorizontalInsetPadding()
@@ -56,7 +56,7 @@ internal fun AccountView(
                 Box(
                     modifier = Modifier
                         .windowInsetsPadding(horizontalInsetPadding)
-                        .width(MainTheme.sizes.large),
+                        .width(BoltTheme.sizes.large),
                     contentAlignment = Alignment.Center,
                 ) {
                     AccountAvatar(
@@ -68,31 +68,31 @@ internal fun AccountView(
             }
         }
         Row(
-            modifier = modifier
+            modifier = Modifier
                 .clickable(onClick = onClick)
                 .height(intrinsicSize = IntrinsicSize.Max)
                 .fillMaxWidth()
-                .defaultMinSize(minHeight = MainTheme.sizes.large)
+                .defaultMinSize(minHeight = BoltTheme.sizes.large)
                 .padding(
-                    top = MainTheme.spacings.double,
-                    start = MainTheme.spacings.double,
-                    end = MainTheme.spacings.triple,
-                    bottom = MainTheme.spacings.double,
+                    top = BoltTheme.spacings.double,
+                    start = BoltTheme.spacings.double,
+                    end = BoltTheme.spacings.triple,
+                    bottom = BoltTheme.spacings.double,
                 ),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val accountColor = when (account) {
                 is MailDisplayAccount -> account.color
-                is UnifiedDisplayAccount -> MainTheme.colors.onSurfaceVariant.value.toInt()
+                is UnifiedDisplayAccount -> BoltTheme.colors.onSurfaceVariant.value.toInt()
             }
             AccountIndicator(
                 accountColor = accountColor,
                 modifier = Modifier
                     .fillMaxHeight()
-                    .padding(end = MainTheme.spacings.oneHalf),
+                    .padding(end = BoltTheme.spacings.oneHalf),
             )
             Column(
-                verticalArrangement = Arrangement.spacedBy(MainTheme.spacings.half),
+                verticalArrangement = Arrangement.spacedBy(BoltTheme.spacings.half),
             ) {
                 val accountName = when (account) {
                     is MailDisplayAccount -> account.name
@@ -100,12 +100,12 @@ internal fun AccountView(
                 }
                 TextBodyLarge(
                     text = accountName,
-                    color = MainTheme.colors.onSurface,
+                    color = BoltTheme.colors.onSurface,
                 )
                 if (account is MailDisplayAccount && account.name != account.email) {
                     TextBodyMedium(
                         text = account.email,
-                        color = MainTheme.colors.onSurfaceVariant,
+                        color = BoltTheme.colors.onSurfaceVariant,
                     )
                 }
             }

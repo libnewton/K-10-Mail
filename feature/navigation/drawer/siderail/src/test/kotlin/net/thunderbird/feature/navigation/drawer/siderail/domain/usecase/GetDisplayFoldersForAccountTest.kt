@@ -1,6 +1,7 @@
 package net.thunderbird.feature.navigation.drawer.siderail.domain.usecase
 
 import app.cash.turbine.test
+import app.k9mail.legacy.ui.folder.DisplayFolder as LegacyDisplayFolder
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import kotlin.test.Test
@@ -14,7 +15,6 @@ import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayU
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayUnifiedFolderType
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.UnifiedDisplayAccount
 import net.thunderbird.feature.navigation.drawer.siderail.ui.FakeData
-import app.k9mail.legacy.ui.folder.DisplayFolder as LegacyDisplayFolder
 
 internal class GetDisplayFoldersForAccountTest {
 

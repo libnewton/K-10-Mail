@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import net.thunderbird.core.ui.compose.theme2.MainTheme
+import net.thunderbird.components.ui.bolt.theme.BoltTheme
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayAccount
 
 @Composable
@@ -17,8 +17,8 @@ internal fun AccountListItem(
     modifier: Modifier = Modifier,
 ) {
     Box(
-        modifier = modifier.width(MainTheme.sizes.large)
-            .padding(vertical = MainTheme.spacings.half),
+        modifier = modifier.width(BoltTheme.sizes.large)
+            .padding(vertical = BoltTheme.spacings.half),
         contentAlignment = Alignment.Center,
     ) {
         AccountAvatar(

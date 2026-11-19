@@ -16,8 +16,9 @@ android {
 dependencies {
     api(projects.feature.navigation.drawer.api)
 
+    implementation(projects.core.logging.api)
+    implementation(projects.core.ui.contract)
     implementation(projects.core.ui.theme.api)
-    implementation(projects.core.ui.compose.designsystem)
 
     implementation(projects.feature.account.avatar.impl)
     implementation(projects.feature.mail.account.api)
@@ -32,6 +33,9 @@ dependencies {
 
     testImplementation(projects.core.ui.compose.testing)
     testImplementation(projects.core.testing)
+    testImplementation(projects.core.logging.testing)
+
+    testImplementation(libs.mockito.kotlin)
 
     // Fakes
     debugImplementation(projects.feature.account.fake)

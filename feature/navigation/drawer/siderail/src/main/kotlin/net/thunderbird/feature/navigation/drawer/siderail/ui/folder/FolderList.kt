@@ -10,10 +10,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import app.k9mail.core.ui.compose.designsystem.atom.DividerHorizontal
-import net.thunderbird.core.ui.compose.theme2.MainTheme
 import app.k9mail.legacy.ui.folder.FolderNameFormatter
 import kotlinx.collections.immutable.ImmutableList
+import net.thunderbird.components.ui.bolt.atom.DividerHorizontal
+import net.thunderbird.components.ui.bolt.theme.BoltTheme
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayFolder
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayUnifiedFolder
 
@@ -33,7 +33,7 @@ internal fun FolderList(
         state = listState,
         modifier = modifier
             .fillMaxWidth(),
-        contentPadding = PaddingValues(vertical = MainTheme.spacings.default),
+        contentPadding = PaddingValues(vertical = BoltTheme.spacings.default),
     ) {
         items(
             items = folders,
@@ -51,8 +51,8 @@ internal fun FolderList(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(
-                            vertical = MainTheme.spacings.default,
-                            horizontal = MainTheme.spacings.triple,
+                            vertical = BoltTheme.spacings.default,
+                            horizontal = BoltTheme.spacings.triple,
                         ),
                 )
             }

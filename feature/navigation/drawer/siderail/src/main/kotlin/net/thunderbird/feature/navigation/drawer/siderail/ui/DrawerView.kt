@@ -2,10 +2,10 @@ package net.thunderbird.feature.navigation.drawer.siderail.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import app.k9mail.core.ui.compose.designsystem.molecule.PullToRefreshBox
+import net.thunderbird.components.ui.bolt.molecule.PullToRefreshBox
 import net.thunderbird.core.ui.contract.mvi.observe
 import net.thunderbird.feature.navigation.drawer.siderail.FolderDrawerState
-import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 internal fun DrawerView(

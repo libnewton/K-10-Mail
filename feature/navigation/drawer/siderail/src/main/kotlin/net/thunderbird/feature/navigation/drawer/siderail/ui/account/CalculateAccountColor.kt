@@ -2,14 +2,14 @@ package net.thunderbird.feature.navigation.drawer.siderail.ui.account
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import net.thunderbird.core.ui.compose.theme2.MainTheme
-import app.k9mail.core.ui.compose.theme2.toHarmonizedColor
+import net.thunderbird.components.ui.bolt.theme.BoltTheme
+import net.thunderbird.components.ui.bolt.theme.toHarmonizedColor
 
 @Composable
 internal fun calculateAccountColor(accountColor: Int): Color {
     return if (accountColor == 0) {
-        MainTheme.colors.primary
+        BoltTheme.colors.primary
     } else {
-        Color(accountColor).toHarmonizedColor(MainTheme.colors.surface)
+        Color(accountColor).toHarmonizedColor(BoltTheme.colors.surface)
     }
 }

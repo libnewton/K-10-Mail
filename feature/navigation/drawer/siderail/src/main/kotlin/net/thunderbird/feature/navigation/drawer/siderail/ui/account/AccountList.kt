@@ -16,10 +16,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import app.k9mail.core.ui.compose.designsystem.atom.Surface
-import net.thunderbird.core.ui.compose.theme2.MainTheme
 import kotlinx.collections.immutable.ImmutableList
-import net.thunderbird.core.ui.compose.designsystem.atom.icon.Icons
+import net.thunderbird.components.ui.bolt.atom.Surface
+import net.thunderbird.components.ui.bolt.atom.icon.Icons
+import net.thunderbird.components.ui.bolt.theme.BoltTheme
 import net.thunderbird.feature.navigation.drawer.siderail.R
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayAccount
 import net.thunderbird.feature.navigation.drawer.siderail.ui.setting.SettingItem
@@ -35,7 +35,7 @@ internal fun AccountList(
 ) {
     Surface(
         modifier = modifier,
-        color = MainTheme.colors.surfaceContainer,
+        color = BoltTheme.colors.surfaceContainer,
     ) {
         val horizontalInsetPadding = getDisplayCutOutHorizontalInsetPadding()
 
@@ -44,11 +44,11 @@ internal fun AccountList(
                 .fillMaxHeight()
                 .windowInsetsPadding(WindowInsets.navigationBars)
                 .windowInsetsPadding(horizontalInsetPadding)
-                .width(MainTheme.sizes.large),
+                .width(BoltTheme.sizes.large),
         ) {
             LazyColumn(
                 modifier = Modifier.weight(1f),
-                contentPadding = PaddingValues(vertical = MainTheme.spacings.default),
+                contentPadding = PaddingValues(vertical = BoltTheme.spacings.default),
             ) {
                 items(
                     items = accounts,
@@ -62,7 +62,7 @@ internal fun AccountList(
                 }
             }
             Column(
-                modifier = Modifier.padding(vertical = MainTheme.spacings.oneHalf),
+                modifier = Modifier.padding(vertical = BoltTheme.spacings.oneHalf),
             ) {
                 SettingItem(
                     icon = Icons.Outlined.Sync,

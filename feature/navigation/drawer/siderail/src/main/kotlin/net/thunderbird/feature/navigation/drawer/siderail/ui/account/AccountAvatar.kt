@@ -8,17 +8,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import app.k9mail.core.ui.compose.designsystem.atom.Surface
-import app.k9mail.core.ui.compose.designsystem.atom.text.TextLabelSmall
-import net.thunderbird.core.ui.compose.theme2.ColorRoles
-import net.thunderbird.core.ui.compose.theme2.MainTheme
-import app.k9mail.core.ui.compose.theme2.toColorRoles
+import net.thunderbird.components.ui.bolt.atom.Surface
+import net.thunderbird.components.ui.bolt.atom.text.TextLabelSmall
+import net.thunderbird.components.ui.bolt.theme.BoltTheme
+import net.thunderbird.components.ui.bolt.theme.ColorRoles
+import net.thunderbird.components.ui.bolt.theme.toColorRoles
 import net.thunderbird.feature.account.avatar.Avatar
+import net.thunderbird.feature.account.avatar.ui.Avatar as AvatarView
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayAccount
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.MailDisplayAccount
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.UnifiedDisplayAccount
 import net.thunderbird.feature.navigation.drawer.siderail.ui.common.labelForCount
-import net.thunderbird.feature.account.avatar.ui.Avatar as AvatarView
 
 @Composable
 internal fun AccountAvatar(
@@ -30,7 +30,7 @@ internal fun AccountAvatar(
     val context = LocalContext.current
     val accountColor = when (account) {
         is MailDisplayAccount -> calculateAccountColor(account.color)
-        is UnifiedDisplayAccount -> MainTheme.colors.onSurfaceVariant
+        is UnifiedDisplayAccount -> BoltTheme.colors.onSurfaceVariant
     }
     val accountColorRoles = accountColor.toColorRoles(context)
 

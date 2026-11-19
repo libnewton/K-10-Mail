@@ -4,8 +4,8 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import app.k9mail.core.ui.compose.designsystem.atom.Surface
-import net.thunderbird.core.ui.compose.theme2.MainTheme
+import net.thunderbird.components.ui.bolt.atom.Surface
+import net.thunderbird.components.ui.bolt.theme.BoltTheme
 
 @Composable
 internal fun AccountIndicator(
@@ -14,11 +14,11 @@ internal fun AccountIndicator(
 ) {
     Surface(
         modifier = modifier
-            .width(MainTheme.spacings.half)
+            .width(BoltTheme.spacings.half)
             .defaultMinSize(
-                minHeight = MainTheme.spacings.default,
+                minHeight = BoltTheme.spacings.default,
             ),
         color = calculateAccountColor(accountColor),
-        shape = MainTheme.shapes.medium,
+        shape = BoltTheme.shapes.medium,
     ) {}
 }
