@@ -25,6 +25,13 @@ cd "${SRC}"
 COMMIT="$(git -C /repo rev-parse --short HEAD)"
 DIRTY="$(git -C /repo status --porcelain --untracked-files=no | grep -q . && echo "-dirty" || true)"
 
+if [ "${K10_GRADLE_ONLY:-0}" = "1" ]; then
+  # k10/gradle.sh: run the given Gradle tasks only, no APK handling.
+  echo ">> Running gradle $*"
+  ./gradlew --no-daemon "$@"
+  exit 0
+fi
+
 echo ">> Running gradle ${K10_GRADLE_TASK} $*"
 ./gradlew --no-daemon "${K10_GRADLE_TASK}" -Pci=false "$@"
 
@@ -38,7 +45,12 @@ PACKAGE="$("${BUILD_TOOLS}/aapt2" dump badging "${APK}" | sed -n "s/^package: na
 [ "${PACKAGE}" = "${K10_APP_ID}" ] || { echo "APK package is '${PACKAGE}', expected '${K10_APP_ID}'" >&2; exit 1; }
 
 echo ">> Verifying signature"
-"${BUILD_TOOLS}/apksigner" verify --print-certs "${APK}" | grep -E 'Signer #1 certificate (DN|SHA-256)'
+if ! SIGNER_OUT="$("${BUILD_TOOLS}/apksigner" verify --print-certs "${APK}" 2>&1)"; then
+  echo "${SIGNER_OUT}" | grep -v "^WARNING: META-INF/" >&2
+  echo "APK signature verification failed" >&2
+  exit 1
+fi
+echo "${SIGNER_OUT}" | grep -E 'certificate (DN|SHA-256)' || echo "${SIGNER_OUT}" | grep -v '^WARNING: META-INF/'
 
 TARGET="/out/k10mail-${VERSION_NAME}-${COMMIT}${DIRTY}.apk"
 cp "${APK}" "${TARGET}"

@@ -41,5 +41,6 @@ docker run --rm \
   -v "${SIGNING_DIR}:/signing:ro" \
   -v "${OUT_DIR}:/out" \
   -v "${K10_GRADLE_VOLUME}:/gradle-home" \
+  -e K10_GRADLE_ONLY="${K10_GRADLE_ONLY:-0}" \
   "${K10_IMAGE}" \
   bash /repo/k10/container-build.sh "$@"
