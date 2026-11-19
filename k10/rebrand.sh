@@ -10,6 +10,7 @@
 # What it changes:
 #   1. applicationId / testApplicationId in app-k9mail/build.gradle.kts
 #   2. the launcher name (string "app_name") in every language
+#   3. the Gmail OAuth client ID (release build only), if K10_GMAIL_CLIENT_ID is set
 # Each step checks that it actually matched, so an upstream change that breaks
 # the rename fails the build instead of silently producing a "com.fsck.k9" APK.
 set -euo pipefail
@@ -48,3 +49,21 @@ done < <(grep -lZ 'name="app_name"' "${RES_DIR}"/values*/strings.xml)
 grep -q "name=\"app_name\">${K10_APP_NAME}<" "${RES_DIR}/values/strings.xml" \
   || fail "default app_name was not replaced"
 echo "rebrand: app_name -> '${K10_APP_NAME}' in ${count} language files"
+
+# --- 3. Gmail OAuth client ID ------------------------------------------------
+# K-9's Google client is registered for com.fsck.k9, so Google rejects it for
+# K10. Swap in your own client (registered for K10_APP_ID + your key's SHA-1).
+# The redirect URI already follows the application ID, so only the ID changes.
+OAUTH_FILE="${SRC}/app-k9mail/src/release/kotlin/app/k9mail/auth/K9OAuthConfigurationFactory.kt"
+UPSTREAM_GMAIL_CLIENT_ID="262622259280-hhmh92rhklkg2k1tjil69epo0o9a12jm.apps.googleusercontent.com"
+
+if [ -z "${K10_GMAIL_CLIENT_ID:-}" ]; then
+  echo "rebrand: K10_GMAIL_CLIENT_ID not set, Gmail OAuth will not work"
+else
+  [[ "${K10_GMAIL_CLIENT_ID}" =~ ^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$ ]] \
+    || fail "K10_GMAIL_CLIENT_ID does not look like a Google client ID"
+  [ "$(grep -c "clientId = \"${UPSTREAM_GMAIL_CLIENT_ID}\"," "${OAUTH_FILE}")" = "1" ] \
+    || fail "upstream Gmail client ID not found exactly once in ${OAUTH_FILE} (upstream changed it?)"
+  sed -i "s|clientId = \"${UPSTREAM_GMAIL_CLIENT_ID}\",|clientId = \"${K10_GMAIL_CLIENT_ID}\",|" "${OAUTH_FILE}"
+  echo "rebrand: Gmail OAuth client ID -> ${K10_GMAIL_CLIENT_ID}"
+fi

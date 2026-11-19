@@ -37,6 +37,7 @@ changes:
 
 - `applicationId` in `app-k9mail/build.gradle.kts` → `K10_APP_ID`
 - the launcher name (`app_name`) in all ~65 language files → `K10_APP_NAME`
+- the Gmail OAuth client ID → `K10_GMAIL_CLIENT_ID` (only if set, see "Gmail")
 
 Java/Kotlin package names (`com.fsck.k9…`) stay as they are. Android does not
 care about them; only the application ID decides whether two apps are "the
@@ -84,6 +85,60 @@ more**; you would have to uninstall it (losing local data) and install again.
 
 Fingerprint of the current key (SHA-256):
 `91:30:47:84:E6:E2:8A:BB:95:A4:D5:95:B6:34:FC:DD:3C:51:7E:93:60:38:32:35:40:4F:22:54:90:A5:DF:26`
+
+## Gmail (OAuth with your own Google client)
+
+K-9's Google client ID is registered for `com.fsck.k9` and K-9's key, so
+Google rejects it for K10. Register your own client once and put its ID into
+`K10_GMAIL_CLIENT_ID` in `k10/k10.env`. `rebrand.sh` swaps it in at build
+time (the redirect URI already follows the app ID, nothing else changes).
+
+This also works for a company Google Workspace account where the admin will
+not change anything, as long as K-9 Mail worked there before.
+
+In the Google Cloud Console (console.cloud.google.com), with a **private**
+Google account:
+
+1. Create a project, e.g. "K10 Mail".
+2. Set up the OAuth consent screen (Google Auth Platform):
+   - Audience / user type: **External**
+   - Data access / scopes: add `https://mail.google.com/`
+   - Publishing status: **In production**. Do not leave it in "Testing":
+     in Testing mode Google expires the login after 7 days.
+   - Do not submit it for verification. It stays "unverified".
+3. Create credentials → OAuth client ID → type **Android**:
+   - Package name: `io.github.libnewton.k10mail` (= `K10_APP_ID`)
+   - SHA-1: `56:64:73:CA:43:09:B1:7E:DD:21:A4:DF:2E:04:CE:9C:76:57:84:1C`
+     (the K10 signing key in `.signing/`)
+   - Advanced settings: turn on **Custom URI scheme**. Google disables it
+     by default for new Android clients. Changes can take a few minutes to a
+     few hours to take effect.
+4. Copy the client ID (`….apps.googleusercontent.com`) into
+   `K10_GMAIL_CLIENT_ID` in `k10/k10.env`, commit, run `k10/build.sh`.
+5. Install the APK, add the Gmail account, choose sign in with Google.
+   Google shows "Google hasn't verified this app": tap **Advanced → Go to
+   K10 Mail**. You see this once per sign-in, not every day.
+
+Why this works without an admin and without weekly logins:
+
+- In "In production" status, logins stay valid until revoked or unused for
+  about 6 months, even if the app is unverified. The 7-day limit only
+  applies to "Testing".
+- Google restricts unverified apps that read Gmail only once they have more
+  than 100 users. You are the only user.
+- Your admin allowed K-9 without approving it explicitly, so other
+  unapproved apps are most likely allowed too.
+
+What can still go wrong:
+
+- "Access blocked by your administrator": the admin only allows apps they
+  approved one by one (and approved K-9 specifically). No app-side fix.
+- "invalid_request" / "Custom scheme URIs are not allowed": the custom URI
+  scheme setting is off or not active yet. Wait and retry.
+- Google may switch off custom URI schemes for Android clients in the future.
+  That would break Gmail sign-in in K-9 as well.
+- If you ever create a new signing key, add its SHA-1 to the client
+  (or create a new client).
 
 ## Update to a new upstream release
 
@@ -151,11 +206,10 @@ update over the old one.
 
 ## Known limits
 
-- **OAuth sign-in (Gmail, Outlook/Microsoft, Yahoo, AOL) will most likely not
-  work.** K-9's OAuth client IDs are registered by the K-9 team for the app ID
-  `com.fsck.k9`; the redirect URI is built from the app ID. Accounts that use a
-  password or app password work normally. Fixing this needs your own OAuth
-  client registrations in `app-k9mail/src/release/kotlin/app/k9mail/auth/`.
+- OAuth sign-in only works for Gmail, and only with your own Google client
+  (see "Gmail" above). Outlook/Microsoft, Yahoo, AOL and Fastmail use K-9's
+  registrations, which are tied to `com.fsck.k9`, so they will not work.
+  Accounts with a normal password work as usual.
 - To move accounts from the official K-9 Mail: export settings there
   (*Settings → Export settings*) and import the file in K10 Mail.
 - Only the `foss` flavour is built (no Google Play billing code). Change
