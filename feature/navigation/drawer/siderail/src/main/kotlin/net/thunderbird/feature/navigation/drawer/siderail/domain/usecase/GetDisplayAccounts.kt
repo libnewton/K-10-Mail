@@ -14,8 +14,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
-import net.thunderbird.core.android.account.LegacyAccountDto
-import net.thunderbird.core.android.account.LegacyAccountDtoManager
+import net.thunderbird.core.android.account.LegacyAccountManager
+import net.thunderbird.feature.account.AccountId
 import net.thunderbird.feature.account.storage.mapper.AvatarDataMapper
 import net.thunderbird.feature.navigation.drawer.siderail.domain.DomainContract
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayAccount
@@ -23,7 +23,7 @@ import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.MailDisp
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.UnifiedDisplayAccount
 
 internal class GetDisplayAccounts(
-    private val accountManager: LegacyAccountDtoManager,
+    private val accountManager: LegacyAccountManager,
     private val messageCountsProvider: MessageCountsProvider,
     private val messageListRepository: MessageListRepository,
     private val avatarMapper: AvatarDataMapper,
@@ -32,24 +32,24 @@ internal class GetDisplayAccounts(
 
     @OptIn(ExperimentalCoroutinesApi::class)
     override fun invoke(showUnifiedAccount: Boolean): Flow<List<DisplayAccount>> {
-        return accountManager.getAccountsFlow()
+        return accountManager.observeAll()
             .flatMapLatest { accounts ->
                 if (accounts.isEmpty()) {
                     kotlinx.coroutines.flow.flowOf(emptyList())
                 } else {
                     val messageCountsFlows: List<Flow<MessageCounts>> = accounts.map { account ->
-                        getMessageCountsFlow(account)
+                        getMessageCountsFlow(account.id)
                     }
 
                     combine(messageCountsFlows) { messageCountsList ->
                         val displayAccounts = messageCountsList.mapIndexed { index, messageCounts ->
                             val account = accounts[index]
                             MailDisplayAccount(
-                                id = account.uuid,
-                                name = account.displayName,
+                                id = account.id,
+                                name = account.profile.name,
                                 email = account.email,
-                                color = account.chipColor,
-                                avatar = avatarMapper.toDomain(account.avatar),
+                                color = account.profile.color,
+                                avatar = avatarMapper.toDomain(account.profile.avatar),
                                 unreadMessageCount = messageCounts.unread,
                                 starredMessageCount = messageCounts.starred,
                             )
@@ -74,16 +74,16 @@ internal class GetDisplayAccounts(
         return listOf(unified) + accounts
     }
 
-    private fun getMessageCountsFlow(account: LegacyAccountDto): Flow<MessageCounts> {
+    private fun getMessageCountsFlow(accountId: AccountId): Flow<MessageCounts> {
         return callbackFlow {
-            send(messageCountsProvider.getMessageCounts(account))
+            send(messageCountsProvider.getMessageCounts(accountId))
 
             val listener = MessageListChangedListener {
                 launch {
-                    send(messageCountsProvider.getMessageCounts(account))
+                    send(messageCountsProvider.getMessageCounts(accountId))
                 }
             }
-            messageListRepository.addListener(account.uuid, listener)
+            messageListRepository.addListener(accountId, listener)
 
             awaitClose {
                 messageListRepository.removeListener(listener)

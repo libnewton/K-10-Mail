@@ -37,13 +37,13 @@ internal fun AccountAvatar(
     val avatar = when (account) {
         is MailDisplayAccount -> {
             if (account.avatar is Avatar.Monogram) {
-                Avatar.Monogram(account.avatar.value.take(2))
+                Avatar.Monogram(accountId = account.id, value = account.avatar.value.take(2))
             } else {
                 account.avatar
             }
         }
 
-        is UnifiedDisplayAccount -> Avatar.Icon(name = "group")
+        is UnifiedDisplayAccount -> Avatar.Icon(accountId = account.id, name = "group")
     }
 
     Box(

@@ -5,6 +5,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import net.thunderbird.feature.account.AccountId
+import net.thunderbird.feature.account.UnifiedAccountId
 import net.thunderbird.feature.navigation.drawer.siderail.domain.DomainContract
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayAccountFolder
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayFolder
@@ -15,8 +17,8 @@ internal class GetDisplayFoldersForAccount(
     private val displayFolderRepository: DisplayFolderRepository,
     private val unifiedFolderRepository: DomainContract.UnifiedFolderRepository,
 ) : DomainContract.UseCase.GetDisplayFoldersForAccount {
-    override fun invoke(accountId: String, includeUnifiedFolders: Boolean): Flow<List<DisplayFolder>> {
-        val accountFoldersFlow: Flow<List<DisplayFolder>> = if (accountId == UNIFIED_ACCOUNT_ID) {
+    override fun invoke(accountId: AccountId, includeUnifiedFolders: Boolean): Flow<List<DisplayFolder>> {
+        val accountFoldersFlow: Flow<List<DisplayFolder>> = if (accountId == UnifiedAccountId) {
             flowOf(emptyList())
         } else {
             displayFolderRepository.getDisplayFoldersFlow(accountId).map { displayFolders ->
@@ -33,7 +35,7 @@ internal class GetDisplayFoldersForAccount(
         }
 
         val unifiedFoldersFlow: Flow<List<DisplayFolder>> = if (
-            includeUnifiedFolders && accountId == UNIFIED_ACCOUNT_ID
+            includeUnifiedFolders && accountId == UnifiedAccountId
         ) {
             unifiedFolderRepository.getDisplayUnifiedFolderFlow(DisplayUnifiedFolderType.INBOX)
                 .map { displayUnifiedFolder ->
@@ -49,9 +51,5 @@ internal class GetDisplayFoldersForAccount(
         ) { accountFolders, unifiedFolders ->
             unifiedFolders + accountFolders
         }
-    }
-
-    companion object {
-        private const val UNIFIED_ACCOUNT_ID = "unified_account"
     }
 }

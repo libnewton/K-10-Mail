@@ -5,9 +5,9 @@ import androidx.compose.ui.graphics.toArgb
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
-import net.thunderbird.account.fake.FakeAccountData.ACCOUNT_ID_RAW
-import net.thunderbird.core.android.account.Identity
-import net.thunderbird.core.android.account.LegacyAccountDto
+import net.thunderbird.account.fake.FakeAccountData.ACCOUNT_ID
+import net.thunderbird.feature.account.AccountId
+import net.thunderbird.feature.account.AccountIdFactory
 import net.thunderbird.feature.account.avatar.Avatar
 import net.thunderbird.feature.mail.folder.FolderType
 import net.thunderbird.feature.mail.folder.api.Folder
@@ -23,28 +23,12 @@ internal object FakeData {
     const val DISPLAY_NAME = "Account Name"
     const val EMAIL_ADDRESS = "test@example.com"
 
-    val ACCOUNT = LegacyAccountDto(
-        uuid = ACCOUNT_ID_RAW,
-    ).apply {
-        identities = ArrayList()
-
-        val identity = Identity(
-            signatureUse = false,
-            signature = "",
-            description = "",
-        )
-        identities.add(identity)
-
-        name = DISPLAY_NAME
-        email = EMAIL_ADDRESS
-    }
-
     val DISPLAY_ACCOUNT = MailDisplayAccount(
-        id = ACCOUNT_ID_RAW,
+        id = ACCOUNT_ID,
         name = DISPLAY_NAME,
         email = EMAIL_ADDRESS,
         color = Color.Red.toArgb(),
-        avatar = Avatar.Monogram("A"),
+        avatar = Avatar.Monogram(accountId = ACCOUNT_ID, value = "A"),
         unreadMessageCount = 0,
         starredMessageCount = 0,
     )
@@ -57,7 +41,7 @@ internal object FakeData {
     )
 
     val DISPLAY_FOLDER = DisplayAccountFolder(
-        accountId = ACCOUNT_ID_RAW,
+        accountId = ACCOUNT_ID,
         folder = FOLDER,
         isInTopGroup = false,
         unreadMessageCount = 14,
@@ -71,32 +55,36 @@ internal object FakeData {
         starredMessageCount = 567,
     )
 
+    private val ACCOUNT_1: AccountId = AccountIdFactory.create()
+    private val ACCOUNT_2: AccountId = AccountIdFactory.create()
+    private val ACCOUNT_3: AccountId = AccountIdFactory.create()
+
     fun createAccountList(): PersistentList<DisplayAccount> {
         return persistentListOf(
             MailDisplayAccount(
-                id = "account1",
+                id = ACCOUNT_1,
                 name = "job@example.com",
                 email = "job@example.com",
                 color = Color.Green.toArgb(),
-                avatar = Avatar.Monogram("J"),
+                avatar = Avatar.Monogram(accountId = ACCOUNT_1, value = "J"),
                 unreadMessageCount = 2,
                 starredMessageCount = 0,
             ),
             MailDisplayAccount(
-                id = "account2",
+                id = ACCOUNT_2,
                 name = "Jodie Doe",
                 email = "jodie@example.com",
                 color = Color.Red.toArgb(),
-                avatar = Avatar.Monogram("J"),
+                avatar = Avatar.Monogram(accountId = ACCOUNT_2, value = "J"),
                 unreadMessageCount = 12,
                 starredMessageCount = 0,
             ),
             MailDisplayAccount(
-                id = "account3",
+                id = ACCOUNT_3,
                 name = "John Doe",
                 email = "john@example.com",
                 color = Color.Cyan.toArgb(),
-                avatar = Avatar.Monogram("J"),
+                avatar = Avatar.Monogram(accountId = ACCOUNT_3, value = "J"),
                 unreadMessageCount = 0,
                 starredMessageCount = 0,
             ),

@@ -11,7 +11,7 @@ import assertk.assertions.isEqualTo
 import kotlin.test.Test
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
-import net.thunderbird.account.fake.FakeAccountData.ACCOUNT_ID_RAW
+import net.thunderbird.account.fake.FakeAccountData.ACCOUNT_ID
 import net.thunderbird.feature.navigation.drawer.siderail.FolderDrawerState
 import net.thunderbird.feature.navigation.drawer.siderail.ui.DrawerContract.Effect
 import net.thunderbird.feature.navigation.drawer.siderail.ui.DrawerContract.Event
@@ -49,7 +49,7 @@ internal class DrawerViewKtTest : ComposeTest() {
         verifyCounter.openFolderCount++
         viewModel.effect(
             Effect.OpenFolder(
-                accountId = ACCOUNT_ID_RAW,
+                accountId = ACCOUNT_ID,
                 folderId = 1,
             ),
         )
@@ -89,11 +89,11 @@ internal class DrawerViewKtTest : ComposeTest() {
             )
         }
 
-        drawerStateFlow.emit(initialDrawerState.copy(selectedAccountUuid = FakeData.ACCOUNT.uuid))
+        drawerStateFlow.emit(initialDrawerState.copy(selectedAccountId = ACCOUNT_ID))
 
-        viewModel.events.contains(Event.SelectAccount(FakeData.ACCOUNT.uuid))
+        viewModel.events.contains(Event.SelectAccount(ACCOUNT_ID))
 
-        drawerStateFlow.emit(initialDrawerState.copy(selectedAccountUuid = null))
+        drawerStateFlow.emit(initialDrawerState.copy(selectedAccountId = null))
 
         viewModel.events.contains(Event.SelectAccount(null))
 

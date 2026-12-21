@@ -13,6 +13,8 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import net.thunderbird.core.ui.contract.mvi.BaseViewModel
+import net.thunderbird.feature.account.AccountId
+import net.thunderbird.feature.account.UnifiedAccountId
 import net.thunderbird.feature.navigation.drawer.siderail.domain.DomainContract
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayAccount
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayAccountFolder
@@ -133,7 +135,7 @@ internal class DrawerViewModel(
         }
     }
 
-    private fun selectAccount(accountId: String?) {
+    private fun selectAccount(accountId: AccountId?) {
         updateState {
             it.copy(
                 selectedAccountId = accountId,
@@ -197,9 +199,9 @@ internal class DrawerViewModel(
             }
 
             val accountId = state.value.selectedAccountId
-            if (accountId != null && accountId != UnifiedDisplayAccount.UNIFIED_ACCOUNT_ID) {
+            if (accountId != null && accountId != UnifiedAccountId) {
                 syncAccount(accountId).collect()
-            } else if (accountId == UnifiedDisplayAccount.UNIFIED_ACCOUNT_ID) {
+            } else if (accountId == UnifiedAccountId) {
                 syncAllAccounts().collect()
             }
 

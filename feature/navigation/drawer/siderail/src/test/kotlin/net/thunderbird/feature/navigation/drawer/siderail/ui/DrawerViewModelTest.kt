@@ -19,7 +19,10 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
+import net.thunderbird.account.fake.FakeAccountData.ACCOUNT_ID
 import net.thunderbird.components.ui.testing.coroutines.MainDispatcherHelper
+import net.thunderbird.feature.account.AccountId
+import net.thunderbird.feature.account.AccountIdFactory
 import net.thunderbird.feature.account.avatar.Avatar
 import net.thunderbird.feature.mail.folder.FolderType
 import net.thunderbird.feature.mail.folder.api.Folder
@@ -432,7 +435,7 @@ internal class DrawerViewModelTest {
         initialState: State = State(),
         drawerConfigFlow: Flow<DrawerConfig> = flow { emit(createDrawerConfig()) },
         displayAccountsFlow: Flow<List<DisplayAccount>> = flow { emit(emptyList()) },
-        displayFoldersFlow: Flow<Map<String, List<DisplayFolder>>> = flow { emit(emptyMap()) },
+        displayFoldersFlow: Flow<Map<AccountId, List<DisplayFolder>>> = flow { emit(emptyMap()) },
         syncAccountFlow: Flow<Result<Unit>> = flow { emit(Result.success(Unit)) },
         syncAllAccounts: Flow<Result<Unit>> = flow { emit(Result.success(Unit)) },
     ): DrawerViewModel {
@@ -461,7 +464,7 @@ internal class DrawerViewModelTest {
     }
 
     private fun createDisplayAccount(
-        id: String = "uuid",
+        id: AccountId = ACCOUNT_ID,
         name: String = "name",
         email: String = "test@example.com",
         unreadCount: Int = 0,
@@ -472,7 +475,7 @@ internal class DrawerViewModelTest {
             name = name,
             email = email,
             color = 0,
-            avatar = Avatar.Monogram("A"),
+            avatar = Avatar.Monogram(accountId = id, value = "A"),
             unreadMessageCount = unreadCount,
             starredMessageCount = starredCount,
         )
@@ -481,13 +484,13 @@ internal class DrawerViewModelTest {
     private fun createDisplayAccountList(count: Int): List<DisplayAccount> {
         return List(count) { index ->
             createDisplayAccount(
-                id = "uuid-$index",
+                id = AccountIdFactory.create(),
             )
         }
     }
 
     private fun createDisplayFolder(
-        accountId: String = "uuid",
+        accountId: AccountId = ACCOUNT_ID,
         id: Long = 1234,
         name: String = "name",
         type: FolderType = FolderType.REGULAR,

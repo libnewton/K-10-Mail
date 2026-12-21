@@ -1,9 +1,10 @@
 package net.thunderbird.feature.navigation.drawer.siderail.domain.entity
 
+import net.thunderbird.feature.account.AccountId
 import net.thunderbird.feature.mail.folder.api.Folder
 
 internal data class DisplayAccountFolder(
-    val accountId: String,
+    val accountId: AccountId,
     val folder: Folder,
     val isInTopGroup: Boolean,
     override val unreadMessageCount: Int,
@@ -12,6 +13,6 @@ internal data class DisplayAccountFolder(
     override val id: String = createDisplayAccountFolderId(accountId, folder.id)
 }
 
-fun createDisplayAccountFolderId(accountId: String, folderId: Long): String {
+fun createDisplayAccountFolderId(accountId: AccountId, folderId: Long): String {
     return "${accountId}_$folderId"
 }

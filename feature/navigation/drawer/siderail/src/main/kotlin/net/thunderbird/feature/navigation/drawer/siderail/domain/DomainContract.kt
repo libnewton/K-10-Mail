@@ -1,6 +1,7 @@
 package net.thunderbird.feature.navigation.drawer.siderail.domain
 
 import kotlinx.coroutines.flow.Flow
+import net.thunderbird.feature.account.AccountId
 import net.thunderbird.feature.navigation.drawer.api.NavigationDrawerExternalContract.DrawerConfig
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayAccount
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayFolder
@@ -23,14 +24,14 @@ internal interface DomainContract {
         }
 
         fun interface GetDisplayFoldersForAccount {
-            operator fun invoke(accountId: String, includeUnifiedFolders: Boolean): Flow<List<DisplayFolder>>
+            operator fun invoke(accountId: AccountId, includeUnifiedFolders: Boolean): Flow<List<DisplayFolder>>
         }
 
         /**
-         * Synchronize the given account uuid.
+         * Synchronize the given account.
          */
         fun interface SyncAccount {
-            operator fun invoke(accountUuid: String): Flow<Result<Unit>>
+            operator fun invoke(accountId: AccountId): Flow<Result<Unit>>
         }
 
         /**

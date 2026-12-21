@@ -7,12 +7,12 @@ import kotlin.test.Test
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
-import net.thunderbird.account.fake.FakeAccountData.ACCOUNT_ID_RAW
+import net.thunderbird.account.fake.FakeAccountData.ACCOUNT_ID
+import net.thunderbird.feature.account.UnifiedAccountId
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayAccountFolder
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayFolder
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayUnifiedFolder
 import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.DisplayUnifiedFolderType
-import net.thunderbird.feature.navigation.drawer.siderail.domain.entity.UnifiedDisplayAccount
 import net.thunderbird.feature.navigation.drawer.siderail.ui.FakeData
 import app.k9mail.legacy.ui.folder.DisplayFolder as LegacyDisplayFolder
 
@@ -20,7 +20,7 @@ internal class GetDisplayFoldersForAccountTest {
 
     @Test
     fun `should return only account folders when includeUnifiedFolders is false`() = runTest {
-        val accountId = ACCOUNT_ID_RAW
+        val accountId = ACCOUNT_ID
         val legacyDisplayFolderFlow = MutableStateFlow(LEGACY_DISPLAY_FOLDERS)
         val displayFolderRepository = FakeDisplayFolderRepository(legacyDisplayFolderFlow)
         val unifiedFolderFlow = MutableStateFlow(DISPLAY_UNIFIED_FOLDER)
@@ -37,7 +37,7 @@ internal class GetDisplayFoldersForAccountTest {
 
     @Test
     fun `should return account folders when includeUnifiedFolders is true for non unified account`() = runTest {
-        val accountId = ACCOUNT_ID_RAW
+        val accountId = ACCOUNT_ID
         val legacyDisplayFolderFlow = MutableStateFlow(LEGACY_DISPLAY_FOLDERS)
         val displayFolderRepository = FakeDisplayFolderRepository(legacyDisplayFolderFlow)
         val unifiedFolderFlow = MutableStateFlow(DISPLAY_UNIFIED_FOLDER)
@@ -54,7 +54,7 @@ internal class GetDisplayFoldersForAccountTest {
 
     @Test
     fun `should emit new list when unified folders emit new items for unified account`() = runTest {
-        val accountId = UnifiedDisplayAccount.UNIFIED_ACCOUNT_ID
+        val accountId = UnifiedAccountId
         val legacyDisplayFolderFlow = MutableStateFlow(LEGACY_DISPLAY_FOLDERS)
         val displayFolderRepository = FakeDisplayFolderRepository(legacyDisplayFolderFlow)
         val unifiedFolderFlow = MutableStateFlow(DISPLAY_UNIFIED_FOLDER)
@@ -127,14 +127,14 @@ internal class GetDisplayFoldersForAccountTest {
 
         val DISPLAY_ACCOUNT_FOLDERS = listOf<DisplayFolder>(
             DisplayAccountFolder(
-                accountId = ACCOUNT_ID_RAW,
+                accountId = ACCOUNT_ID,
                 folder = FakeData.FOLDER,
                 isInTopGroup = false,
                 unreadMessageCount = 0,
                 starredMessageCount = 0,
             ),
             DisplayAccountFolder(
-                accountId = ACCOUNT_ID_RAW,
+                accountId = ACCOUNT_ID,
                 folder = FakeData.FOLDER.copy(
                     id = 2,
                     name = "Folder 2",
@@ -146,7 +146,7 @@ internal class GetDisplayFoldersForAccountTest {
         )
 
         val DISPLAY_ACCOUNT_FOLDERS_2 = DISPLAY_ACCOUNT_FOLDERS + DisplayAccountFolder(
-            accountId = ACCOUNT_ID_RAW,
+            accountId = ACCOUNT_ID,
             folder = FakeData.FOLDER.copy(
                 id = 3,
                 name = "Folder 3",
