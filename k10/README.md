@@ -41,7 +41,7 @@ changes:
 
 Java/Kotlin package names (`com.fsck.k9…`) stay as they are. Android does not
 care about them; only the application ID decides whether two apps are "the
-same app". This keeps `git diff K9MAIL_25_0` free of rename noise.
+same app". This keeps `git diff K9MAIL_26_1` free of rename noise.
 
 If upstream ever changes the lines the script edits, the script stops with an
 error instead of quietly building an APK called `com.fsck.k9`.
@@ -171,11 +171,31 @@ changed the drop-down drawer between the two tags; the same fix usually
 applies:
 
 ```bash
-git diff K9MAIL_25_0 K9MAIL_26_0 -- feature/navigation/drawer/dropdown
+git diff K9MAIL_25_0 K9MAIL_26_1 -- feature/navigation/drawer/dropdown
 ```
 
 Upstream raises `versionCode` with every release, so the new APK installs as an
 update over the old one.
+
+## How the 26.1 port was done (Dec 2026)
+
+1. `k10/update-upstream.sh K9MAIL_26_1` (branch `k10-v26.1`).
+2. One conflict in `MessageHomeActivity.kt`: upstream moved "Manage folders"
+   from the drawer to the account settings and removed `openManageFolders`
+   and `launchManageFoldersScreen()`. The drop-down drawer call now matches
+   upstream; the side rail keeps its "Manage folders" entry, so
+   `launchManageFoldersScreen()` was added back (it now passes `account.id`).
+3. Side-rail module adapted the same way upstream changed the drop-down
+   drawer:
+   - account IDs are `AccountId` instead of `String`
+     (`UnifiedDisplayAccount.UNIFIED_ACCOUNT_ID` → `UnifiedAccountId`)
+   - `LegacyAccountDto`/`LegacyAccountDtoManager` → `LegacyAccount`/`LegacyAccountManager`
+     (`observeAll()`, `account.profile.name/color/avatar`)
+   - `SyncAccount` no longer needs the account manager; `checkMail(accountId = …)`
+   - `Avatar.Monogram`/`Avatar.Icon` need an `accountId`
+   - unified inbox search uses `UnifiedAccountId` and `LocalMessageSearchType.Unified`
+   - `core:logging:testing` no longer exists; unused logging deps removed,
+     `disableReleaseUnitTests()` added like in the drop-down drawer
 
 ## How the 25.0 port was done (Nov 2026)
 
